@@ -1,4 +1,4 @@
-﻿// Fill out your copyright notice in the Description page of Project Settings.
+// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
@@ -27,7 +27,7 @@ public:
 	bool bWorldTransform = false;
 
 	/* Set the LiveLink Subject Representation to be used by this pawn. */
-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
+	UPROPERTY(BlueprintReadWrite, VisibleAnywhere)
 	FLiveLinkSubjectRepresentation SubjectRepresentation;
 
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
