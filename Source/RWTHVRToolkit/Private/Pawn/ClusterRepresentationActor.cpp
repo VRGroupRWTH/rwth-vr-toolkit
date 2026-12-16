@@ -87,7 +87,7 @@ void AClusterRepresentationActor::AttachDCRAIfRequired(const ARWTHVRPlayerState*
 	// The local player this is executed on corresponds to this actor
 	if (CCA == this)
 	{
-		UE_LOGFMT(Toolkit, Display, "{Name} AttachDCRAIfRequired: Attaching DCRA to {Name}.", GetName(),
+		UE_LOGFMT(Toolkit, Display, "{Name} AttachDCRAIfRequired: Attaching DCRA to {CCA}.", GetName(),
 				  CCA->GetName());
 
 		bIsAttached = AttachDCRA();
