@@ -28,7 +28,7 @@ public:
 	bool bIgnoreGrabbedActorInCollisionMovement = true;
 
 	UPROPERTY(EditAnywhere, Category = "Grabbing")
-	bool bUsePhysicsGrab = true;
+	bool bUsePhysicsGrab = false;
 
 	/**
 	 * Called after the object was successfully attached to the hand
