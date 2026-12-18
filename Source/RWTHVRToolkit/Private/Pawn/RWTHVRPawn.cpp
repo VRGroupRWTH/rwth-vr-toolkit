@@ -23,6 +23,7 @@ ARWTHVRPawn::ARWTHVRPawn(const FObjectInitializer& ObjectInitializer) : Super(Ob
 	BaseEyeHeight = 160.0f;
 
 	SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Origin")));
+	SpawnCollisionHandlingMethod = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 
 	HeadCameraComponent = CreateDefaultSubobject<UReplicatedCameraComponent>(TEXT("Camera"));
 	HeadCameraComponent->SetupAttachment(RootComponent);
@@ -66,7 +67,7 @@ void ARWTHVRPawn::BeginDestroy()
 {
 #if PLATFORM_SUPPORTS_CLUSTER
 	CVarOverrideViewpointUserForFlystick->OnChangedDelegate().Remove(OnFlystickChangedDelegateHandle);
-	CVarOverrideViewpointUserForFlystick->OnChangedDelegate().Remove(OnGlassesChangedDelegateHandle);	
+	CVarOverrideViewpointUserForFlystick->OnChangedDelegate().Remove(OnGlassesChangedDelegateHandle);
 #endif
 	Super::BeginDestroy();
 }
@@ -124,7 +125,7 @@ void ARWTHVRPawn::SetupPlayerInputComponent(UInputComponent* PlayerInputComponen
 	SetupMotionControllerSources();
 	SetupLiveLinkTracking();
 
-	
+
 #if PLATFORM_SUPPORTS_CLUSTER
 	OnFlystickChangedDelegateHandle = CVarOverrideViewpointUserForFlystick->OnChangedDelegate().AddUObject(this, &ARWTHVRPawn::SetFlystickUser);
 	OnGlassesChangedDelegateHandle = CVarOverrideViewpointUserForGlasses->OnChangedDelegate().AddUObject(this, &ARWTHVRPawn::SetViewpointUser);
