@@ -27,8 +27,10 @@ public:
 	virtual void SetupPlayerInput(UInputComponent* PlayerInputComponent) override;
 
 private:
+	UFUNCTION(BlueprintCallable)
 	virtual void OnBeginInteractionInputAction(const FInputActionValue& Value) override;
 
+	UFUNCTION(BlueprintCallable)
 	virtual void OnEndInteractionInputAction(const FInputActionValue& Value) override;
 
 	UPROPERTY()
